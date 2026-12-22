@@ -55,6 +55,7 @@ type Achievement = {
   year: string;
   description: string;
   image: string;
+  certificate?: boolean;
 }
 
 const skills: Skill[] = [
@@ -236,6 +237,30 @@ const projects = [
     live: "",
     github: "https://github.com/AbdulWasay0",
   },
+  {
+    title: "Solar Pakistan — RAG Chatbot",
+    desc: "A solar assistant that answers questions using a Pakistan-focused knowledge base, cites its sources and estimates system size from household electricity use.",
+    tech: ["Python", "FastAPI", "Gemini", "ChromaDB", "React", "TypeScript"],
+    image: "solar-pakistan.webp",
+    live: "",
+    github: "https://github.com/AbdulWasay0/Inquisitor-Complete-Internship-With-Tasks/tree/main/05-solar-pakistan",
+  },
+  {
+    title: "PixelStudio — Digital Image Processing",
+    desc: "A photo editor with live histogram previews and 31 image processing operations. Users can stack filters, adjust contrast, reduce noise and detect edges.",
+    tech: ["Python", "OpenCV", "NumPy", "SciPy", "Flask", "React"],
+    image: "pixelstudio.webp",
+    live: "",
+    github: "https://github.com/AbdulWasay0/DIP-Light-Room-Project",
+  },
+  {
+    title: "TaskFlow — Advanced Database Project",
+    desc: "A collaborative task board with shared workspaces, role-based permissions and comments. MongoDB version checks prevent teammates from overwriting each other's edits.",
+    tech: ["React", "Node.js", "Express", "MongoDB", "JWT"],
+    image: "taskflow.webp",
+    live: "",
+    github: "https://github.com/AbdulWasay0/ADB-Final-Semester-Project",
+  },
 ]
 
 const achievements: Achievement[] = [
@@ -245,6 +270,14 @@ const achievements: Achievement[] = [
     year: "2026",
     description: "Won the IEEE Department Innovation Challenge 2026 for AI Lens for Visually Impaired Navigation, an assistive AI system built around computer vision, OCR, object detection, depth estimation, and voice guidance.",
     image: "ieee-shield.jpeg",
+  },
+  {
+    title: "Artificial Intelligence Internship",
+    issuer: "Inquisitors Society",
+    year: "2026",
+    description: "Led the five-member AI-05 team on Solar Pakistan during my AI internship. I handled integration testing, technical documentation and deployment.",
+    image: "inquisitors-completion.png",
+    certificate: true,
   },
   {
     title: "UI/UX Designing at Khuda Hafiz",
@@ -875,20 +908,38 @@ export default function Home() {
                 className="overflow-hidden rounded-2xl bg-white dark:bg-[#020617] border border-[color:var(--accent-30)] shadow-lg hover:shadow-xl transition"
               >
                 <div className="relative h-52 overflow-hidden bg-black/10">
-                  <img
-                    src={achievement.image}
-                    alt={achievement.title}
-                    className="w-full h-full object-cover hover:scale-105 transition duration-300"
-                  />
-                  <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold text-white">
-                    <FiAward />
-                    <span>{achievement.year}</span>
-                  </div>
+                  {achievement.certificate ? (
+                    <a
+                      href={achievement.image}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View full certificate from ${achievement.issuer} (opens in a new tab)`}
+                      className="block h-full bg-white cursor-zoom-in"
+                    >
+                      <img
+                        src={achievement.image}
+                        alt={`${achievement.issuer} — ${achievement.title} certificate`}
+                        className="w-full h-full object-contain"
+                      />
+                    </a>
+                  ) : (
+                    <img
+                      src={achievement.image}
+                      alt={achievement.title}
+                      className="w-full h-full object-cover hover:scale-105 transition duration-300"
+                    />
+                  )}
+                  {!achievement.certificate && (
+                    <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold text-white">
+                      <FiAward />
+                      <span>{achievement.year}</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="p-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--accent)] mb-2">
-                    {achievement.issuer}
+                    {achievement.issuer}{achievement.certificate && ` · ${achievement.year}`}
                   </p>
                   <h3 className="text-xl font-bold mb-3">{achievement.title}</h3>
                   <p className="text-sm leading-6 text-gray-600 dark:text-gray-400">
